@@ -1,6 +1,4 @@
-// Output is RenderCV Yaml, After generate, should use LSP to check
-// LSP:
-// # yaml-language-server: $schema=https://raw.githubusercontent.com/rendercv/rendercv/refs/tags/v2.8/schema.json
+// Output is IR(Structured Data Object), After generate
 
 use std::fmt::Display;
 
