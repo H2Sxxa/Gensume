@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "skills": {
+    "lancedb": {
+      "source": "lancedb/lancedb",
+      "sourceType": "github",
+      "skillPath": "plugins/lancedb/skills/lancedb/SKILL.md",
+      "computedHash": "f1fe772aabef9e99bcc9c6b55657d15bcd87456ecd9bc18b42fc85ccdd5570ec"
+    },
+    "spec-crlp": {
+      "source": "H2Sxxa/spec-coding-skills",
+      "sourceType": "github",
+      "skillPath": "skills/spec-crlp/SKILL.md",
+      "computedHash": "8aa0cf80565bc0a1a841b648bd49df5c976fb523a010a2e2bd0c6081598e2ed7"
+    },
+    "spec-index": {
+      "source": "H2Sxxa/spec-coding-skills",
+      "sourceType": "github",
+      "skillPath": "skills/spec-index/SKILL.md",
+      "computedHash": "9f2734aca781b31fe959736f756d3cc1acb3cd663d1b4839a3a44c85c4ee01e5"
+    },
+    "spec-plan": {
+      "source": "H2Sxxa/spec-coding-skills",
+      "sourceType": "github",
+      "skillPath": "skills/spec-plan/SKILL.md",
+      "computedHash": "28a0b7b77ae6c0912dee23d9b30a2321a331c7e994ae3216e5897deed9a4aed2"
+    }
+  }
+}

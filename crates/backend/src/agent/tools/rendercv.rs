@@ -1,0 +1,1 @@
+// Now we get full resume, then use rendercv to generate specify format resume

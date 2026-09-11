@@ -1,3 +1,4 @@
+mod agent;
 mod dotenv;
 mod models;
 mod routers;
