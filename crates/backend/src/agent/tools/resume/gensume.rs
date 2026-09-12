@@ -1,4 +1,4 @@
-// Output is IR(Structured Data Object), After generate
+// Input something like JD or job title, Output is IR(Structured Data Object), After generate
 
 use std::fmt::Display;
 

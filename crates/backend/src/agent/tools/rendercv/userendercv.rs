@@ -67,7 +67,7 @@ impl Tool for RenderCV {
                 };
                 return match subagent
                     .prompt(format!(
-                        "Write the following resume in YAML format: {}",
+                        "Write the following resume in YAML format: \n{}",
                         serde_json::to_string(&resume)
                             .unwrap_or_else(|_| "Error serializing resume".into())
                     ))
