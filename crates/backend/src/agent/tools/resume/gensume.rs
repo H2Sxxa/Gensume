@@ -4,6 +4,8 @@ use std::fmt::Display;
 
 use rig::tool::Tool;
 use serde::{Deserialize, Serialize};
+use std::error::Error;
+
 #[derive(Serialize, Deserialize)]
 pub struct Resume;
 
@@ -15,7 +17,7 @@ impl Display for ResumeError {
         f.write_str("failed to generate resume")
     }
 }
-impl std::error::Error for ResumeError {}
+impl Error for ResumeError {}
 
 impl Tool for Resume {
     const NAME: &'static str = "resume";

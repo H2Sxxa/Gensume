@@ -1,7 +1,7 @@
 use std::fmt::Display;
 
 // Now we get full resume, then use rendercv to generate specify format resume
-use rig::tool::Tool;
+use rig::{completion::Prompt, tool::Tool};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
@@ -46,7 +46,7 @@ impl Tool for RenderCV {
     type Error = RenderCVError;
 
     fn description(&self) -> String {
-        "A tool to render a resume into a specified format.".to_string()
+        "Writing, linting, and rendering Resume in RenderCV format.".to_string()
     }
 
     fn parameters(&self) -> serde_json::Value {
@@ -55,16 +55,33 @@ impl Tool for RenderCV {
 
     async fn call(
         &self,
-        context: &mut rig::prelude::ToolContext,
+        _context: &mut rig::prelude::ToolContext,
         args: Self::Args,
     ) -> Result<Self::Output, Self::Error> {
         Ok(match args {
-            // Call subagent to write resume to vfs? use skills.sh/rendercv to write
-            RenderCVArgs::Write(resume) => todo!(),
+            // TODO: Optimize the error handling
+            RenderCVArgs::Write(resume) => {
+                let subagent = match super::subagent::writing_rendercv_yaml_agent() {
+                    Ok(agent) => agent,
+                    Err(err) => return Err(RenderCVError),
+                };
+                return match subagent
+                    .prompt(format!(
+                        "Write the following resume in YAML format: {}",
+                        serde_json::to_string(&resume)
+                            .unwrap_or_else(|_| "Error serializing resume".into())
+                    ))
+                    .await
+                {
+                    Ok(output) => Ok(RenderCVOutput::Write(output)),
+                    Err(err) => Err(RenderCVError),
+                };
+            }
             RenderCVArgs::Lint(value) => RenderCVOutput::Lint(match validate_cv_yaml(&value) {
                 Ok(_) => "OK".to_string(),
                 Err(err) => format!("Invalid YAML: {}", err),
             }),
+            // TODO: Create VFS to render the resume into PDF/PNG/... formats
             RenderCVArgs::Render(_) => todo!(),
         })
     }
