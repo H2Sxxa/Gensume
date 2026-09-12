@@ -9,8 +9,8 @@ const SCHEMA: LazyLock<Value> = LazyLock::new(|| {
     serde_json::from_str(include_str!("schema.json")).expect("Failed to parse JSON schema")
 });
 
-pub fn validate_cv_yaml<'a>(
-    data: &'a serde_json::Value,
-) -> Result<(), jsonschema::ValidationError<'a>> {
+pub type ValidationResult<'a> = Result<(), jsonschema::ValidationError<'a>>;
+
+pub fn validate_cv_yaml<'a>(data: &'a serde_json::Value) -> ValidationResult<'a> {
     validate(&SCHEMA, data)
 }

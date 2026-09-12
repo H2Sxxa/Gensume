@@ -1,3 +1,4 @@
 pub mod chat;
-pub mod tools;
 pub mod models;
+pub mod subagents;
+pub mod tools;
