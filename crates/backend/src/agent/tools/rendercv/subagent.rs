@@ -1,14 +1,10 @@
 use anyhow::Result;
 use rig::prelude::*;
-use rig::providers::openai;
 
-// TODO: Use a flash model instead of this
+use crate::agent::create_agent::create_flash;
 
 pub fn writing_rendercv_yaml_agent() -> Result<Agent> {
-    let client = openai::Client::from_env()?;
-    let resume_agent = client
-        .agent("gpt-5.6")
+    Ok(create_flash()?
         .preamble(include_str!("write-rendercv-yaml.md"))
-        .build();
-    Ok(resume_agent)
+        .build())
 }
