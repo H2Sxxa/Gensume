@@ -79,9 +79,10 @@ impl Tool for RenderCV {
             }
             RenderCVArgs::Lint(value) => RenderCVOutput::Lint(match validate_cv_yaml(&value) {
                 Ok(_) => "OK".to_string(),
-                Err(err) => format!("Invalid YAML: {}", err),
+                Err(err) => format!("Invalid YAML: \n{}", err),
             }),
             // TODO: Create VFS to render the resume into PDF/PNG/... formats
+            // Should check settings of rendercv
             RenderCVArgs::Render(_) => todo!(),
         })
     }

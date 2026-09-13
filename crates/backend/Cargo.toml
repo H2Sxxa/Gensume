@@ -27,3 +27,4 @@ uuid = { version = "1", features = ["v4"] }
 rig = "0.42.0"
 jsonschema = "0.56.0"
 vfs = "0.13.0"
+tempfile = "3.27.0"
