@@ -5,7 +5,10 @@ use rig::{completion::Prompt, tool::Tool};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
-use crate::agent::{models::resume::Resume, tools::rendercv::schema::validate_cv_yaml};
+use crate::agent::{
+    models::resume::Resume,
+    tools::rendercv::{render::SERVICE, schema::validate_cv_yaml},
+};
 #[derive(Debug, Serialize, Deserialize)]
 pub struct RenderCV;
 
@@ -67,7 +70,7 @@ impl Tool for RenderCV {
                 };
                 return match subagent
                     .prompt(format!(
-                        "Write the following resume in YAML format: \n{}",
+                        "Write the following resume in YAML format:\n{}",
                         serde_json::to_string(&resume)
                             .unwrap_or_else(|_| "Error serializing resume".into())
                     ))
@@ -79,11 +82,11 @@ impl Tool for RenderCV {
             }
             RenderCVArgs::Lint(value) => RenderCVOutput::Lint(match validate_cv_yaml(&value) {
                 Ok(_) => "OK".to_string(),
-                Err(err) => format!("Invalid YAML: \n{}", err),
+                Err(err) => format!("Invalid YAML:\n{}", err),
             }),
             // TODO: Create VFS to render the resume into PDF/PNG/... formats
             // Should check settings of rendercv
-            RenderCVArgs::Render(_) => todo!(),
+            RenderCVArgs::Render(data) => RenderCVOutput::Render(SERVICE.render(data).await?),
         })
     }
 }
